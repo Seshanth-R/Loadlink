@@ -8,7 +8,7 @@ const features = [
 ]
 
 export function Brand({ light = false }) {
-  return <Link className={`brand ${light ? 'brand-light' : ''}`} to="/login" aria-label="LoadLink login"><span className="brand-mark"><Route size={20} strokeWidth={2.8} /></span><span>Load<span>Link</span></span></Link>
+  return <Link className={`brand ${light ? 'brand-light' : ''}`} to="/" aria-label="LoadLink home"><span className="brand-mark"><Route size={20} strokeWidth={2.8} /></span><span>Load<span>Link</span></span></Link>
 }
 
 function LogisticsArt() {
