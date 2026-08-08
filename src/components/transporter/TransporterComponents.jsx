@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { BarChart3, Bell, CalendarDays, ChevronDown, CircleHelp, Download, FileText, LocateFixed, LogOut, MapPin, Menu, Package, Plus, Search, Settings, Truck, UserRound, X } from 'lucide-react'
+import { BarChart3, Bell, CalendarDays, ChevronDown, CircleHelp, Download, FileText, LocateFixed, LogOut, MapPin, Menu, Package, Plus, Search, Truck, X } from 'lucide-react'
 import { Brand } from '../auth/AuthLayout'
 
 export function TransporterSidebar({ open, onClose }) {
-  const items = [[Truck, 'Dashboard'], [Truck, 'My Trucks'], [Plus, 'Add Truck'], [Package, 'Publish Available Space'], [FileText, 'Booking Requests'], [LocateFixed, 'Active Trips'], [BarChart3, 'Earnings'], [BarChart3, 'Analytics'], [Bell, 'Notifications'], [UserRound, 'Profile'], [Settings, 'Settings']]
+  const items = [[Truck, 'Dashboard'], [Truck, 'My Trucks'], [Plus, 'Add Truck'], [Package, 'Publish Available Space'], [FileText, 'Booking Requests'], [LocateFixed, 'Active Trips'], [BarChart3, 'Earnings'], [BarChart3, 'Analytics']]
   return <aside className={`transporter-sidebar ${open ? 'open' : ''}`}><div className="sidebar-top"><Brand /><button className="sidebar-close" onClick={onClose} type="button"><X size={18} /></button></div><nav>{items.map(([Icon, label], index) => <button className={`sidebar-item ${index === 0 ? 'active' : ''}`} key={label} type="button"><Icon size={18} /><span>{label}</span>{label === 'Booking Requests' && <b>18</b>}</button>)}</nav><button className="sidebar-logout" type="button"><LogOut size={18} />Logout</button></aside>
 }
 

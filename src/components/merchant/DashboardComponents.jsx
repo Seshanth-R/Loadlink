@@ -1,15 +1,18 @@
 import { useState } from 'react'
-import { Bell, BookOpen, CalendarDays, ChevronDown, CircleHelp, Download, FileText, LocateFixed, LogOut, MapPin, Menu, Package, Search, Settings, Truck, UserRound, X } from 'lucide-react'
+import { Bell, BookOpen, CalendarDays, ChevronDown, CircleHelp, ClipboardList, Download, LocateFixed, LogOut, MapPin, Menu, Package, Search, Truck, X } from 'lucide-react'
+import { NavLink, useNavigate } from 'react-router-dom'
 import { Brand } from '../auth/AuthLayout'
 
-export function Sidebar({ open, onClose }) {
-  const items = [[Package, 'Dashboard'], [Search, 'Search Cargo Space'], [Truck, 'My Shipments'], [LocateFixed, 'Live Tracking'], [FileText, 'Payments'], [Bell, 'Notifications'], [UserRound, 'Profile'], [Settings, 'Settings']]
-  return <aside className={`merchant-sidebar ${open ? 'open' : ''}`}><div className="sidebar-top"><Brand /><button className="sidebar-close" onClick={onClose} type="button" aria-label="Close navigation"><X size={18} /></button></div><nav>{items.map(([Icon, label], index) => <button className={`sidebar-item ${index === 0 ? 'active' : ''}`} key={label} type="button"><Icon size={18} /><span>{label}</span>{label === 'Notifications' && <b>3</b>}</button>)}</nav><button className="sidebar-logout" type="button"><LogOut size={18} />Logout</button></aside>
+export function Sidebar({ open, onClose, activePath }) {
+  const items = [[Package, 'Dashboard', '/merchant/dashboard'], [Search, 'Search Cargo Space', '/merchant/search-cargo'], [ClipboardList, 'My Bookings', '/merchant/bookings'], [Truck, 'My Shipments', '/merchant/shipments'], [LocateFixed, 'Live Tracking', '/merchant/tracking']]
+  return <aside className={`merchant-sidebar ${open ? 'open' : ''}`}><div className="sidebar-top"><Brand /><button className="sidebar-close" onClick={onClose} type="button" aria-label="Close navigation"><X size={18} /></button></div><nav>{items.map(([Icon, label, path]) => <NavLink className={`sidebar-item ${activePath === path || activePath.startsWith(`${path}/`) || (path === '/merchant/search-cargo' && activePath.startsWith('/merchant/book/')) ? 'active' : ''}`} to={path} onClick={onClose} key={label}><Icon size={18} /><span>{label}</span></NavLink>)}</nav><button className="sidebar-logout" type="button"><LogOut size={18} />Logout</button></aside>
 }
 
 export function Navbar({ onMenu }) {
   const [profileOpen, setProfileOpen] = useState(false)
-  return <header className="merchant-navbar"><button className="menu-toggle" onClick={onMenu} type="button" aria-label="Open navigation"><Menu size={20} /></button><label className="dashboard-search"><Search size={18} /><input placeholder="Search shipments, trucks or bookings" /></label><div className="navbar-actions"><span className="current-date"><CalendarDays size={15} />Tuesday, 4 August</span><button className="notification-button" type="button" aria-label="Notifications"><Bell size={19} /><i /></button><div className="profile-menu"><button className="profile-button" onClick={() => setProfileOpen((open) => !open)} type="button" aria-expanded={profileOpen}><span>RK</span><div><strong>Raj Kumar</strong><small>Merchant</small></div><ChevronDown size={15} /></button>{profileOpen && <div className="profile-dropdown"><button type="button">My Profile</button><button type="button">Workspace Settings</button><button type="button">Sign Out</button></div>}</div></div></header>
+  const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const notices = [['Space Available', '4.5 tons available on Chennai → Madurai'], ['Shipment Delivered', 'BK-20187 reached Bengaluru safely'], ['Booking Accepted', 'Your Mumbai → Pune booking was accepted'], ['Payment Received', 'Invoice INV-4832 is ready to download']]
+  return <header className="merchant-navbar"><button className="menu-toggle" onClick={onMenu} type="button" aria-label="Open navigation"><Menu size={20} /></button><label className="dashboard-search"><Search size={18} /><input placeholder="Search shipments, trucks or bookings" /></label><div className="navbar-actions"><span className="current-date"><CalendarDays size={15} />Tuesday, 4 August</span><div className="header-notifications"><button className="notification-button" onClick={() => setNotificationsOpen((open) => !open)} type="button" aria-label="Notifications" aria-expanded={notificationsOpen}><Bell size={19} /><i /></button>{notificationsOpen && <section className="header-notification-dropdown"><strong>Notifications</strong>{notices.map(([title, copy]) => <button type="button" key={title}><b>{title}</b><span>{copy}</span></button>)}</section>}</div><div className="profile-menu"><button className="profile-button" onClick={() => setProfileOpen((open) => !open)} type="button" aria-expanded={profileOpen}><span>RK</span><div><strong>Raj Kumar</strong><small>Merchant</small></div><ChevronDown size={15} /></button>{profileOpen && <div className="profile-dropdown"><button type="button">My Profile</button><button type="button">Workspace Settings</button><button type="button">Sign Out</button></div>}</div></div></header>
 }
 
 export function HeroCard() {
@@ -44,6 +47,11 @@ export function TrackingMap() {
 
 export function BookingTable({ bookings }) {
   return <section className="merchant-card booking-table"><div className="section-heading"><div><h2>Recent bookings</h2><p>Your latest cargo space reservations.</p></div><button type="button">View all</button></div><div className="table-scroll"><table><thead><tr><th>Booking ID</th><th>Truck</th><th>Destination</th><th>Weight</th><th>Status</th><th>Action</th></tr></thead><tbody>{bookings.map((booking) => <tr key={booking.id}><td><strong>{booking.id}</strong></td><td>{booking.truck}</td><td>{booking.destination}</td><td>{booking.weight}</td><td><span className={`status-badge ${booking.statusClass}`}>{booking.status}</span></td><td><button type="button">View</button></td></tr>)}</tbody></table></div></section>
+}
+
+export function ActivityCard() {
+  const activities = ['Booking confirmed for Chennai → Madurai', 'Truck started from Chennai', 'Driver reached Salem', 'ETA updated to 7:30 PM', 'Payment successful']
+  return <section className="merchant-card activity-card merchant-activity"><div className="section-heading"><div><h2>Recent activity</h2><p>Updates from your shipments.</p></div></div><div className="activity-list">{activities.map((activity, index) => <div key={activity}><i>{index === 0 ? '✓' : ''}</i><span>{activity}</span><small>{index + 1}h ago</small></div>)}</div></section>
 }
 
 export function ActivityAndNotifications() {
